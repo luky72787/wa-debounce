@@ -1,3 +1,10 @@
+// 如果是手机端发出的消息（比如业务员发送的 #ME 或 #AO 指令）
+if (req.body.typeWebhook === 'outgoingMessageReceived') {
+    // 不做任何防抖等待，直接即时转发给 Make.com！
+    await axios.post(MAKE_WEBHOOK_URL, req.body);
+    return res.status(200).send('Outgoing command forwarded immediately');
+}
+
 const express = require('express');
 const axios = require('axios');
 
